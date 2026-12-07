@@ -25,10 +25,10 @@ The player has no walk or jump: the only way to move is to shoot.
 - 4-shot magazine with an auto-reload bar, plus an instant reload when touching specific objects.
 
 ### 2D enemy navigation — [`Enemy.cs`](Scripts/Enemies/Enemy.cs)
-Unity's built-in NavMesh is designed for 3D, so I adapted it to work in a 2D game.
+Unity's built-in NavMesh is designed for 3D, so I set up 2D navigation for this game.
 
-- Enemies use a `NavMeshAgent` with rotation and the up-axis disabled, so they move on the 2D plane and path around platforms to reach the player.
-- <!-- TODO: explain how the 2D NavMesh is baked (e.g. a package such as NavMeshPlus, or a rotated plane) -->
+- The 2D NavMesh is baked with [NavMeshPlus](https://github.com/h8man/NavMeshPlus), following [this tutorial](https://www.youtube.com/watch?v=MIEU-Bm0Us0).
+- My `Enemy` script drives a `NavMeshAgent` with rotation and the up-axis disabled, so enemies move on the 2D plane and path around platforms to reach the player.
 - When hit, they stop, play a dissolve shader effect and give points.
 
 ### Enemy spawning — [`EnemySpawner.cs`](Scripts/Enemies/EnemySpawner.cs)
@@ -86,6 +86,7 @@ Every script starts with a short comment explaining what it does and how to set 
 ## Notes
 
 - **This is not the full Unity project.** Art, audio, shaders and third-party assets are not included because they are under commercial licenses. The scripts are shared to show the code; they won't run on their own.
+- 2D navigation relies on [NavMeshPlus](https://github.com/h8man/NavMeshPlus) (not included in this repo).
 - `EnemySpawner` uses the [Feel](https://feel.moremountains.com/) plugin (`MMF_Player`) for the warning feedback.
 - The game's retro CRT look was built with third-party shader plugins.
 
